@@ -35,7 +35,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: prefix-dev/setup-pixi@9dabb60412d3d2d967a8d682f7ce01317af40514  # v0.11.0
+      - uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa  # v0.11.4
         with:
           environments: ${{ matrix.environment }}
           frozen: true
@@ -50,7 +50,7 @@ jobs:
       - name: Check the declared floor knows the version scheme
         if: matrix.environment == 'test-py314'
         run: pixi run --frozen --environment ${{ matrix.environment }} python .github/scripts/check_version_scheme.py
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32  # v7.2.0
         if: matrix.os == 'ubuntu-latest' && matrix.environment == 'test-py314'
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
